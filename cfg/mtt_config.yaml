@@ -1,0 +1,55 @@
+## Parameters for the MTT algorithm
+PD: 0.6   # probability of detection
+PG: 1     # probability of gating
+alpha: 0.01  # Probability of rejecting true track
+beta: 0.001   # Probability of confirming false track
+FAR: 0.01     # False alarm rate (false alarms per unit volume)
+
+
+## Filter config
+posGlobalOffsetBiasX: 0.0
+posGlobalOffsetBiasY: 0.0
+posGlobalOffsetBiasZ: 0.0
+noisePosXVar: 1.0
+noisePosYVar: 1.0
+noisePosZVar: 1.0
+noiseVelXVar: 0.5
+noiseVelYVar: 0.5
+noiseVelZVar: 0.1
+noiseOffXVar: 0.02
+noiseOffYVar: 0.02
+noiseOffZVar: 0.02
+velocityDecayTime: 20.0
+offsetDecayTime: 30.0
+falsePositiveThresholdSigma: 2.0
+initialUncertaintyPosXY: 100.0
+initialUncertaintyPosZ: 10.0
+initialUncertaintyVelXY: 1.0
+initialUncertaintyVelZ: 0.5
+initialUncertaintyOffsetXY: 1.0
+initialUncertaintyOffsetZ: 3.0
+resetTimeThreshold: 10.0
+
+
+## Gating
+thresholdMahalanobis: 1.5  # Threshold for Mahalanobis gating
+thresholdID: 0.1 # Threshold for ID gating
+
+
+## Track management
+maximumTrackLength: None  # Maximum track length that is kept (number of updates)
+
+## Track scoring
+
+# M/N logic (number of detections/number of misses)
+# the threshold is number of detecions / N
+MN_del_tentative: 10     # threshold for deleting a tentative track
+MN_confirm_tentative: 15 # threshold for confirming a tentative track
+MN_del_confirmed: 28     # threshold for deleting a confirmed track
+MN_intervall: 30        # total number of updates considered for the M/N logic
+
+# score logic
+# Forgetting factor for recursive score update
+lambda: 0.90  # Value between 0 and 1, closer to 1 means slower forgetting
+# Score thresholds
+score_del_confirmed: 0.05  # Threshold to remove a confirmed track

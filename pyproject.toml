@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi_target_tracking"
+version = "0.1.0"
+description = "A comprehensive Python package for multi-target tracking algorithms with modular architecture"
+readme = "Readme.md"
+requires-python = ">=3.8"
+license = {text = "GPL-3.0-or-later"}
+keywords = [
+    "multi-target-tracking", 
+    "robotics",
+    "kalman-filter",
+    "jpda",
+    "tracking",
+    "data-association"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "pyehm>=2.0a1",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/yourusername/multi_target_tracking.git"  # TODO: Update with your actual GitHub URL
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
