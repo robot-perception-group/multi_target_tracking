@@ -13,7 +13,7 @@ The MTT package implements a modular framework for multi-target tracking algorit
 
 This modular design allows for easy experimentation with different combinations of algorithms and makes the codebase highly maintainable and extensible. This project was developed as part of the [WildCap](https://www.aamirahmad.de/projects/wildcap/) project.
 
-**ROS Integration**: For ROS integration and deployment as ROS nodes for real-time multi-target tracking in robotic systems, please see the separate ROS wrapper repository: [ROS MTT Repository - Coming Soon]
+**ROS Integration**: For ROS integration and deployment as ROS nodes for real-time multi-target tracking in robotic systems, please see the separate ROS wrapper repository: [ROS MTT Repository](https://github.com/robot-perception-group/mtt_ros_node)
 
 ## Requirements
 
