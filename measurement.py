@@ -51,7 +51,7 @@ class PosMeasurement:
         else:
             raise ValueError("Either provide 'data' or all of 'position', 'covariance'")
         
-        # For zebra measurements an id can be provided
+        # Optional identifier for the animal (e.g. association probability based on pattern like zebra stripes)
         self.id: NDArray[np.float64] = id
     
     def __str__(self) -> str:
@@ -60,7 +60,9 @@ class PosMeasurement:
         Returns:
             str: A human-readable description of the measurement.
         """
-        return f"Measurement(pos={self.position}, cov={self.covariance}, zebra_id={self.id})"
+        if self.id is not None:
+            return f"Measurement(pos={self.position}, cov={self.covariance}, id={self.id})"
+        return f"Measurement(pos={self.position}, cov={self.covariance})"
 
 class PosVelMeasurement(PosMeasurement):
     def __init__(self, 
@@ -118,7 +120,7 @@ class PosVelMeasurement(PosMeasurement):
         else:
             raise ValueError("Either provide 'data' or all required parameters")
         
-        # For zebra measurements an id can be provided
+        # Optional identifier for the animal (e.g. association probability based on pattern like zebra stripes)
         self.id = id
     
     @property
@@ -157,4 +159,6 @@ class PosVelMeasurement(PosMeasurement):
         Returns:
             str: A human-readable description of the measurement with position and velocity.
         """
-        return f"Measurement(pos={self.position}, vel={self.velocity}, zebra_id={self.id})"
+        if self.id is not None:
+            return f"Measurement(pos={self.position}, cov={self.covariance}, id={self.id})"
+        return f"Measurement(pos={self.position}, cov={self.covariance})"
